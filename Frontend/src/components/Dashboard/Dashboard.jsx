@@ -23,13 +23,10 @@ function Dashboard() {
         setError("");
 
         const response = await API.get("/complaints/my");
-
         const records = response.data.complaints || [];
 
         if (mounted) {
-          setComplaints(
-            Array.isArray(records) ? records : []
-          );
+          setComplaints(Array.isArray(records) ? records : []);
         }
       } catch (err) {
         console.error("Citizen dashboard error:", err);
@@ -64,11 +61,9 @@ function Dashboard() {
   const total = complaints.length;
 
   const processing = complaints.filter((item) =>
-    [
-      "processing",
-      "under investigation",
-      "under working",
-    ].includes(getStatus(item))
+    ["processing", "under investigation", "under working"].includes(
+      getStatus(item)
+    )
   ).length;
 
   const resolved = complaints.filter(
@@ -169,54 +164,57 @@ function Dashboard() {
 
   return (
     <>
-      <div className="mb-7">
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+      {/* PAGE HEADING */}
+      <div className="mb-5">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
           CITIZEN PORTAL / OVERVIEW
         </p>
 
-        <h1 className="mt-2 text-2xl font-bold text-[#041936] sm:text-3xl">
+        <h1 className="mt-1.5 text-xl font-bold text-[#041936] sm:text-2xl">
           Dashboard Overview
         </h1>
 
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-1 text-xs text-slate-500 sm:text-sm">
           Welcome back! Here's an overview of your FIR activities.
         </p>
       </div>
 
+      {/* ERROR */}
       {error && (
-        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
           {error}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* STAT CARDS */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => {
           const Icon = item.icon;
 
           return (
             <div
               key={item.title}
-              className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+              className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="flex items-center justify-between">
                 <div
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.color}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg ${item.color}`}
                 >
-                  <Icon size={22} />
+                  <Icon size={19} />
                 </div>
 
-                <ShieldCheck size={17} className="text-slate-300" />
+                <ShieldCheck size={15} className="text-slate-300" />
               </div>
 
-              <h2 className="mt-4 text-3xl font-bold text-[#041936]">
+              <h2 className="mt-3 text-2xl font-bold text-[#041936]">
                 {loading ? "—" : item.value}
               </h2>
 
-              <p className="mt-1 text-sm font-semibold text-slate-700">
+              <p className="mt-0.5 text-xs font-semibold text-slate-700">
                 {item.title}
               </p>
 
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-[11px] text-slate-400">
                 {item.detail}
               </p>
             </div>
@@ -224,31 +222,34 @@ function Dashboard() {
         })}
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-5">
+      {/* RECENT COMPLAINTS */}
+      <div className="mt-5 overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5">
           <div>
-            <h2 className="text-lg font-bold text-[#041936]">
+            <h2 className="text-base font-bold text-[#041936]">
               Recent Complaints
             </h2>
 
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-0.5 text-[11px] text-slate-500">
               Overview of your latest applications
             </p>
           </div>
 
-          <span className="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">
-            {loading ? "Loading..." : `${recentComplaints.length} Recent Records`}
+          <span className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[10px] font-semibold text-emerald-700">
+            {loading
+              ? "Loading..."
+              : `${recentComplaints.length} Recent Records`}
           </span>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[650px] text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+          <table className="w-full min-w-[600px] text-left">
+            <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-5 py-4">Complaint ID</th>
-                <th className="px-5 py-4">Category</th>
-                <th className="px-5 py-4">Date</th>
-                <th className="px-5 py-4">Status</th>
+                <th className="px-4 py-3">Complaint ID</th>
+                <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Date</th>
+                <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
 
@@ -257,7 +258,7 @@ function Dashboard() {
                 <tr>
                   <td
                     colSpan="4"
-                    className="px-5 py-10 text-center text-sm text-slate-500"
+                    className="px-4 py-7 text-center text-xs text-slate-500"
                   >
                     Loading your complaints...
                   </td>
@@ -266,7 +267,7 @@ function Dashboard() {
                 <tr>
                   <td
                     colSpan="4"
-                    className="px-5 py-10 text-center text-sm text-slate-500"
+                    className="px-4 py-7 text-center text-xs text-slate-500"
                   >
                     You haven't submitted any complaints yet.
                   </td>
@@ -277,21 +278,21 @@ function Dashboard() {
                     key={item._id || item.complaintNo}
                     className="transition hover:bg-slate-50"
                   >
-                    <td className="px-5 py-4 text-sm font-semibold text-blue-800">
+                    <td className="px-4 py-3 text-xs font-semibold text-blue-800">
                       {item.complaintNo || "—"}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600">
+                    <td className="px-4 py-3 text-xs text-slate-600">
                       {getCategory(item)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-500">
+                    <td className="px-4 py-3 text-xs text-slate-500">
                       {formatDate(item.submittedAt || item.createdAt)}
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="px-4 py-3">
                       <span
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold ${getStatusStyle(item.status)}`}
+                        className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${getStatusStyle(item.status)}`}
                       >
                         {item.status || "Submitted"}
                       </span>
@@ -304,8 +305,8 @@ function Dashboard() {
         </div>
       </div>
 
-      <p className="mt-5 flex items-center gap-2 text-xs text-slate-400">
-        <ShieldCheck size={15} />
+      <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400">
+        <ShieldCheck size={13} />
         Complaint statistics are based on your submitted records.
       </p>
     </>

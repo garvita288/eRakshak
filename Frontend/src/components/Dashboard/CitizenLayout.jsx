@@ -9,12 +9,10 @@ function CitizenLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
-  // Close sidebar whenever the route changes
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Close sidebar using Escape key
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -64,9 +62,7 @@ function CitizenLayout() {
         {/* MOBILE SIDEBAR */}
         <aside
           className={`fixed bottom-0 left-0 top-[72px] z-40 w-[min(290px,85vw)] transform transition-transform duration-300 ease-in-out md:hidden ${
-            mobileMenuOpen
-              ? "translate-x-0"
-              : "-translate-x-full"
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
           aria-hidden={!mobileMenuOpen}
         >
@@ -78,36 +74,33 @@ function CitizenLayout() {
 
         {/* MAIN CONTENT */}
         <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
-
-          <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+          <main className="mx-auto w-full max-w-[1600px] flex-1 px-3 py-4 sm:px-5 sm:py-5 lg:px-7">
             <Outlet />
           </main>
 
           {/* FOOTER */}
-          <footer className="z-10 shrink-0 border-t border-slate-200 bg-[#041936] px-5 py-3 sm:px-8 sm:py-1">
+          <footer className="z-10 shrink-0 border-t border-slate-200 bg-[#041936] px-4 py-2 sm:px-7">
             <div className="mx-auto flex w-full max-w-[1600px] flex-row items-center justify-between gap-3">
 
-              {/* LEFT: LOGO */}
-              <div className="flex shrink-0 items-center rounded-xl bg-white px-3 py-2 shadow-sm sm:px-4">
+              {/* LOGO */}
+              <div className="flex shrink-0 items-center rounded-lg bg-white px-2 py-1 shadow-sm">
                 <img
                   src="/images/logo2.png"
                   alt="eRakshak Logo"
-                  className="h-10 w-auto object-contain sm:h-12"
+                  className="h-7 w-auto object-contain sm:h-9"
                 />
               </div>
 
-              {/* RIGHT: COPYRIGHT */}
-              <p className="text-right text-[10px] leading-5 text-slate-400 sm:text-xs">
+              {/* COPYRIGHT */}
+              <p className="text-right text-[10px] leading-4 text-slate-400 sm:text-xs">
                 © 2026{" "}
                 <span className="font-semibold text-white">
                   eRakshak
                 </span>
                 . All Rights Reserved.
               </p>
-
             </div>
           </footer>
-
         </div>
       </div>
     </div>

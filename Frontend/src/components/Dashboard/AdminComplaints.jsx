@@ -230,7 +230,6 @@ function AdminComplaints() {
       .join(" ");
 
     const category = getCategory(item.category);
-
     const query = search.trim().toLowerCase();
 
     return (
@@ -266,7 +265,6 @@ function AdminComplaints() {
     currentPage * PAGE_SIZE
   );
 
-  // Keep current page valid after filtering or refreshing.
   useEffect(() => {
     if (currentPage > totalPages) {
       setCurrentPage(totalPages);
@@ -316,8 +314,6 @@ function AdminComplaints() {
 
           <div className="flex flex-wrap gap-2">
 
-            {/* SEARCH */}
-
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3">
               <Search size={17} className="text-slate-400" />
 
@@ -328,8 +324,6 @@ function AdminComplaints() {
                 className="w-full py-2.5 text-sm outline-none sm:w-56"
               />
             </div>
-
-            {/* REFRESH */}
 
             <button
               type="button"
@@ -346,8 +340,6 @@ function AdminComplaints() {
 
           </div>
         </div>
-
-        {/* LOADING */}
 
         {loading ? (
           <div className="py-14 text-center text-sm text-slate-500">
@@ -388,41 +380,21 @@ function AdminComplaints() {
           </div>
         ) : (
           <>
-            {/* COMPLAINT TABLE */}
-
             <div className="overflow-x-auto">
               <table className="w-full min-w-[850px] text-left">
 
                 <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                   <tr>
-                    <th className="px-4 py-4">
-                      Complaint ID
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Citizen
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Category
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Submitted
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Status
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Action
-                    </th>
+                    <th className="px-4 py-4">Complaint ID</th>
+                    <th className="px-4 py-4">Citizen</th>
+                    <th className="px-4 py-4">Category</th>
+                    <th className="px-4 py-4">Submitted</th>
+                    <th className="px-4 py-4">Status</th>
+                    <th className="px-4 py-4">Action</th>
                   </tr>
                 </thead>
 
                 <tbody className="divide-y divide-slate-100">
-
                   {paginatedComplaints.map((item) => {
                     const citizen = item.userId || {};
 
@@ -438,7 +410,6 @@ function AdminComplaints() {
                         key={item._id}
                         className="hover:bg-slate-50"
                       >
-
                         <td className="px-4 py-4 text-sm font-semibold text-blue-800">
                           {item.complaintNo || "—"}
                         </td>
@@ -487,11 +458,9 @@ function AdminComplaints() {
                             View Details
                           </button>
                         </td>
-
                       </tr>
                     );
                   })}
-
                 </tbody>
               </table>
             </div>
@@ -555,9 +524,19 @@ function AdminComplaints() {
       {/* COMPLAINT DETAILS MODAL */}
 
       {(selectedComplaint || loadingDetails) && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) {
+              closeComplaint();
+            }
+          }}
+        >
 
-          <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+          <div
+            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onMouseDown={(e) => e.stopPropagation()}
+          >
 
             {/* MODAL HEADER */}
 
@@ -597,13 +576,11 @@ function AdminComplaints() {
               ) : selectedComplaint ? (
                 <>
 
-                  {/* CITIZEN INFORMATION */}
-
                   <h3 className="mb-3 font-bold text-[#041936]">
                     Citizen Information
                   </h3>
 
-                  <div className="grid gap-4 rounded-xl border border-slate-100 p-4 sm:grid-cols-2">
+                  <div className="grid gap-4 rounded-xl border border-slate-100 p-4">
 
                     <DetailRow
                       label="Name"
@@ -633,8 +610,6 @@ function AdminComplaints() {
 
                   </div>
 
-                  {/* CATEGORY */}
-
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Complaint Category
                   </h3>
@@ -661,8 +636,6 @@ function AdminComplaints() {
                     />
 
                   </div>
-
-                  {/* INCIDENT DETAILS */}
 
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Incident Details
@@ -716,8 +689,6 @@ function AdminComplaints() {
 
                   </div>
 
-                  {/* COMPLAINANT DETAILS */}
-
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Complainant Details
                   </h3>
@@ -769,8 +740,6 @@ function AdminComplaints() {
 
                   </div>
 
-                  {/* UPLOADED EVIDENCE */}
-
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Uploaded Evidence
                   </h3>
@@ -815,8 +784,6 @@ function AdminComplaints() {
                     )}
 
                   </div>
-
-                  {/* IDENTITY VERIFICATION */}
 
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Identity Verification
@@ -875,8 +842,6 @@ function AdminComplaints() {
 
                   </div>
 
-                  {/* PAN / AADHAAR DOCUMENT IMAGE */}
-
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     PAN / Aadhaar Verification Document
                   </h3>
@@ -894,8 +859,6 @@ function AdminComplaints() {
                       No permanent OCR document is linked to this complaint.
                     </div>
                   )}
-
-                  {/* OCR EXTRACTED INFORMATION */}
 
                   {selectedComplaint.identityVerification?.ocrRecordId && (
                     <>
@@ -948,8 +911,6 @@ function AdminComplaints() {
                       </div>
                     </>
                   )}
-
-                  {/* STATUS UPDATE */}
 
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Update Complaint Status
@@ -1008,8 +969,6 @@ function AdminComplaints() {
                     </button>
 
                   </div>
-
-                  {/* STATUS HISTORY */}
 
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Status History

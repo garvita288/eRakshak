@@ -54,10 +54,29 @@ function MyComplaints() {
   const [loadingDetails, setLoadingDetails] = useState(false);
   const [detailsError, setDetailsError] = useState("");
 
-  // --------------------------------------------------
-  // FETCH CITIZEN COMPLAINTS
-  // --------------------------------------------------
+  // CLOSE COMPLAINT DETAILS MODAL
+  const closeDetailsModal = () => {
+    setSelectedComplaint(null);
+    setDetailsError("");
+    setLoadingDetails(false);
+  };
 
+  // CLOSE MODAL USING ESCAPE KEY
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        closeDetailsModal();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  // FETCH CITIZEN COMPLAINTS
   const fetchMyComplaints = useCallback(async () => {
     try {
       setLoading(true);
@@ -89,10 +108,7 @@ function MyComplaints() {
     fetchMyComplaints();
   }, [fetchMyComplaints]);
 
-  // --------------------------------------------------
   // FETCH ONE COMPLAINT DETAILS
-  // --------------------------------------------------
-
   const handleViewDetails = async (complaintId) => {
     try {
       setLoadingDetails(true);
@@ -121,10 +137,7 @@ function MyComplaints() {
     }
   };
 
-  // --------------------------------------------------
   // SEARCH
-  // --------------------------------------------------
-
   const filteredComplaints = complaints.filter((item) => {
     const category =
       item.category?.subcategory ||
@@ -146,10 +159,7 @@ function MyComplaints() {
     setCurrentPage(1);
   }, [search]);
 
-  // --------------------------------------------------
   // PAGINATION
-  // --------------------------------------------------
-
   const totalPages = Math.ceil(
     filteredComplaints.length / complaintsPerPage
   );
@@ -171,7 +181,7 @@ function MyComplaints() {
           CITIZEN PORTAL / RECORDS
         </p>
 
-        <h1 className="mt-2 text-2xl font-bold text-[#041936] sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-bold text-[#041936] sm:text-2xl">
           My Complaints
         </h1>
 
@@ -260,25 +270,11 @@ function MyComplaints() {
               <table className="w-full min-w-[750px] text-left">
                 <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                   <tr>
-                    <th className="px-4 py-4">
-                      Complaint ID
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Category
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Date
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Status
-                    </th>
-
-                    <th className="px-4 py-4">
-                      Action
-                    </th>
+                    <th className="px-4 py-4">Complaint ID</th>
+                    <th className="px-4 py-4">Category</th>
+                    <th className="px-4 py-4">Date</th>
+                    <th className="px-4 py-4">Status</th>
+                    <th className="px-4 py-4">Action</th>
                   </tr>
                 </thead>
 
@@ -300,9 +296,7 @@ function MyComplaints() {
 
                       <td className="px-4 py-4 text-sm text-slate-500">
                         {item.submittedAt
-                          ? new Date(
-                              item.submittedAt
-                            ).toLocaleDateString("en-IN")
+                          ? new Date(item.submittedAt).toLocaleDateString("en-IN")
                           : "—"}
                       </td>
 
@@ -320,9 +314,7 @@ function MyComplaints() {
                       <td className="px-4 py-4">
                         <button
                           type="button"
-                          onClick={() =>
-                            handleViewDetails(item._id)
-                          }
+                          onClick={() => handleViewDetails(item._id)}
                           className="flex items-center gap-2 rounded-lg bg-[#041936] px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
                         >
                           <Eye size={15} />
@@ -343,25 +335,23 @@ function MyComplaints() {
                   Showing{" "}
                   <span className="font-semibold text-[#041936]">
                     {startIndex + 1}
-                  </span>
-                  {" "}to{" "}
+                  </span>{" "}
+                  to{" "}
                   <span className="font-semibold text-[#041936]">
                     {Math.min(endIndex, filteredComplaints.length)}
-                  </span>
-                  {" "}of{" "}
+                  </span>{" "}
+                  of{" "}
                   <span className="font-semibold text-[#041936]">
                     {filteredComplaints.length}
-                  </span>
-                  {" "}complaints
+                  </span>{" "}
+                  complaints
                 </p>
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() =>
-                      setCurrentPage((prev) =>
-                        Math.max(prev - 1, 1)
-                      )
+                      setCurrentPage((prev) => Math.max(prev - 1, 1))
                     }
                     disabled={currentPage === 1}
                     className="flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40"
@@ -430,8 +420,18 @@ function MyComplaints() {
       {/* COMPLAINT DETAILS MODAL */}
 
       {(selectedComplaint || loadingDetails || detailsError) && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5">
-          <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) {
+              closeDetailsModal();
+            }
+          }}
+        >
+          <div
+            className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onMouseDown={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7">
               <div>
                 <h2 className="text-lg font-bold text-[#041936]">
@@ -447,11 +447,9 @@ function MyComplaints() {
 
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedComplaint(null);
-                  setDetailsError("");
-                }}
+                onClick={closeDetailsModal}
                 className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                aria-label="Close complaint details"
               >
                 <X size={20} />
               </button>
@@ -470,7 +468,7 @@ function MyComplaints() {
 
                   <button
                     type="button"
-                    onClick={() => setDetailsError("")}
+                    onClick={closeDetailsModal}
                     className="mt-4 text-sm font-semibold text-slate-600 underline"
                   >
                     Close
@@ -497,9 +495,7 @@ function MyComplaints() {
                     <p className="mt-3 text-xs text-slate-500">
                       Submitted:{" "}
                       {selectedComplaint.submittedAt
-                        ? new Date(
-                            selectedComplaint.submittedAt
-                          ).toLocaleString("en-IN")
+                        ? new Date(selectedComplaint.submittedAt).toLocaleString("en-IN")
                         : "—"}
                     </p>
                   </div>
@@ -522,7 +518,7 @@ function MyComplaints() {
                     )}
                   </div>
 
-                  {/* CATEGORY */}
+                  {/* COMPLAINT INFORMATION */}
 
                   <h3 className="mb-3 mt-7 font-bold text-[#041936]">
                     Complaint Information
@@ -558,35 +554,12 @@ function MyComplaints() {
 
                   <div className="rounded-xl border border-slate-100 p-4">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <DetailRow
-                        label="Date"
-                        value={selectedComplaint.incident?.date}
-                      />
-
-                      <DetailRow
-                        label="Time"
-                        value={selectedComplaint.incident?.time}
-                      />
-
-                      <DetailRow
-                        label="State"
-                        value={selectedComplaint.incident?.state}
-                      />
-
-                      <DetailRow
-                        label="District"
-                        value={selectedComplaint.incident?.district}
-                      />
-
-                      <DetailRow
-                        label="Area"
-                        value={selectedComplaint.incident?.area}
-                      />
-
-                      <DetailRow
-                        label="PIN Code"
-                        value={selectedComplaint.incident?.pincode}
-                      />
+                      <DetailRow label="Date" value={selectedComplaint.incident?.date} />
+                      <DetailRow label="Time" value={selectedComplaint.incident?.time} />
+                      <DetailRow label="State" value={selectedComplaint.incident?.state} />
+                      <DetailRow label="District" value={selectedComplaint.incident?.district} />
+                      <DetailRow label="Area" value={selectedComplaint.incident?.area} />
+                      <DetailRow label="PIN Code" value={selectedComplaint.incident?.pincode} />
                     </div>
 
                     <DetailRow
@@ -607,25 +580,10 @@ function MyComplaints() {
                   </h3>
 
                   <div className="rounded-xl border border-slate-100 p-4">
-                    <DetailRow
-                      label="Name"
-                      value={selectedComplaint.complainant?.name}
-                    />
-
-                    <DetailRow
-                      label="Mobile"
-                      value={selectedComplaint.complainant?.mobile}
-                    />
-
-                    <DetailRow
-                      label="Email"
-                      value={selectedComplaint.complainant?.email}
-                    />
-
-                    <DetailRow
-                      label="Address"
-                      value={selectedComplaint.complainant?.address}
-                    />
+                    <DetailRow label="Name" value={selectedComplaint.complainant?.name} />
+                    <DetailRow label="Mobile" value={selectedComplaint.complainant?.mobile} />
+                    <DetailRow label="Email" value={selectedComplaint.complainant?.email} />
+                    <DetailRow label="Address" value={selectedComplaint.complainant?.address} />
 
                     {selectedComplaint.complainant?.onBehalf && (
                       <>
@@ -702,9 +660,7 @@ function MyComplaints() {
 
                             <p className="mt-1 text-xs text-slate-400">
                               {history.date
-                                ? new Date(history.date).toLocaleString(
-                                    "en-IN"
-                                  )
+                                ? new Date(history.date).toLocaleString("en-IN")
                                 : "—"}
                             </p>
 

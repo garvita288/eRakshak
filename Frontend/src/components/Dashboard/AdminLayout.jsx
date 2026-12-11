@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import DashboardNavbar from "./DashboardNavbar";
 import AdminSidebar from "./AdminSidebar";
@@ -13,7 +12,6 @@ function AdminLayout({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Use the parent state setter, with onMenuClick as fallback
   const handleMenuSelect = (menu) => {
     if (setActiveMenu) {
       setActiveMenu(menu);
@@ -24,12 +22,10 @@ function AdminLayout({
     setMobileMenuOpen(false);
   };
 
-  // Close mobile sidebar when menu changes
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [activeMenu]);
 
-  // Close mobile sidebar using Escape
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -49,9 +45,9 @@ function AdminLayout({
   };
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-[#f4f8fc]">
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#f4f8fc]">
 
-      {/* FIXED NAVBAR */}
+      {/* NAVBAR */}
       <header className="relative z-50 shrink-0">
         <DashboardNavbar
           admin={admin}
@@ -100,29 +96,28 @@ function AdminLayout({
           />
         </aside>
 
-        {/* WHITE CONTENT AREA + FOOTER */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#f4f8fc]">
+        {/* MAIN CONTENT */}
+        <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
 
-          {/* ONLY WHITE CONTENT SCROLLS */}
-          <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
-            <div className="mx-auto min-h-full w-full max-w-[1800px] p-4 sm:p-6 lg:p-8">
-              {children}
-            </div>
+          <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+            {children}
           </main>
 
-          {/* FOOTER */}
+          {/* FOOTER - SAME AS CITIZEN LAYOUT */}
           <footer className="z-10 shrink-0 border-t border-slate-200 bg-[#041936] px-5 py-3 sm:px-8 sm:py-1">
-            <div className="flex min-h-[76px] flex-col items-center justify-between gap-4 sm:flex-row">
+            <div className="mx-auto flex w-full max-w-[1600px] flex-row items-center justify-between gap-3">
 
-              <div className="shrink-0 rounded-xl bg-white px-4 py-2 shadow-sm">
+              {/* LEFT: LOGO */}
+              <div className="flex shrink-0 items-center rounded-xl bg-white px-1 py-1 shadow-sm sm:px-4">
                 <img
                   src="/images/logo2.png"
                   alt="eRakshak Logo"
-                  className="h-11 w-auto object-contain sm:h-12"
+                  className="h-6 w-auto object-contain sm:h-12"
                 />
               </div>
 
-              <p className="text-center text-xs text-slate-400 sm:text-right">
+              {/* RIGHT: COPYRIGHT */}
+              <p className="text-right text-[10px] leading-5 text-slate-400 sm:text-xs">
                 © 2026{" "}
                 <span className="font-semibold text-white">
                   eRakshak
@@ -132,6 +127,7 @@ function AdminLayout({
 
             </div>
           </footer>
+
         </div>
       </div>
     </div>
