@@ -1,0 +1,74 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* =================================
+   GLOBAL FONT SETTINGS
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: #334155;
+}
+
+/* =================================
+   MAIN HEADINGS - SORA
+================================= */
+
+h1,
+h2 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+}
+
+/* =================================
+   SUBHEADINGS - MANROPE
+================================= */
+
+h3,
+h4,
+h5,
+h6,
+.font-subheading {
+  font-family: 'Manrope', sans-serif;
+}
+
+/* Hero subheading */
+h2.font-subheading {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+}
+
+/* =================================
+   BRAND NAME - SORA
+================================= */
+
+.font-brand {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+}
+
+/* =================================
+   BODY TEXT - INTER
+================================= */
+
+p,
+label,
+input,
+textarea,
+select,
+button {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
